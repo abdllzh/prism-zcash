@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none';script-src 'self' 'wasm-unsafe-eval';style-src 'self'"
+  />
+  <title>Workshop fund · Prism SDK example</title
+  ><link rel="stylesheet" href="../style.css" />
+  <main>
+    <div class="hero">
+      <h1>Workshop fund</h1>
+      <b>Testnet demo · no funds</b>
+    </div>
+    <section>
+      <p>
+        Compare the QR published on a donation page against a trusted 0.05 TAZ pledge. Switch to a
+        sample that splits the same total between two recipients.
+      </p>
+      <div class="cases">
+        <button id="valid">Original QR</button><button id="split">Split QR</button>
+      </div>
+      <canvas id="donation" aria-label="Testnet donation QR"></canvas>
+      <h2 id="outcome" role="status"></h2>
+      <p id="change"></p>
+      <p>Public test fixtures only. Do not pay.</p>
+    </section>
+  </main>
+  <script src="../vendor/lib.js"></script>
+  <script src="../vendor/rust.js"></script>
+  <script src="../reference.js"></script>
+  <script src="../core.js"></script>
+  <script src="../sdk.js"></script>
+  <script src="donation.js"></script>
+</html>

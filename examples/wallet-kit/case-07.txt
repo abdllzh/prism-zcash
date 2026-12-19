@@ -1,0 +1,19 @@
+Sparse indices
+Testnet only. Do not send.
+zcash:?amount.7=0.1&address.7=ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez&amount.21=0.02&address.21=tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU
+
+Payment #7
+ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez
+0.1 TAZ
+Receivers: Sapling
+Memo: ""
+Label: ""
+Message: ""
+
+Payment #21
+tmEZhbWHTpdKMw5it8YDspUXSMGQyFwovpU
+0.02 TAZ
+Receivers: Transparent
+Memo: ""
+Label: ""
+Message: ""

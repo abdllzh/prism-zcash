@@ -1,0 +1,18 @@
+name: Prism Zcash request check
+description: Verify one local testnet checkout PNG against an independent ZIP 321 request
+inputs:
+  expected:
+    description: File containing one trusted testnet ZIP 321 URI
+    required: true
+  image:
+    description: Candidate QR PNG path
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Compare decoded payment fields
+      shell: bash
+      env:
+        EXPECTED: ${{ inputs.expected }}
+        CANDIDATE: ${{ inputs.image }}
+      run: node "$GITHUB_ACTION_PATH/check.js" --png "$CANDIDATE" < "$EXPECTED"

@@ -1,0 +1,26 @@
+name: Prism offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checkout-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test test.js v4.test.js
+      - run: node check.js --suite
+      - uses: ./
+        with:
+          expected: examples/expected.txt
+          image: examples/match.png
+      - name: Confirm the stale release is blocked
+        shell: bash
+        run: |
+          status=0
+          node check.js --png examples/extra.png < examples/expected.txt || status=$?
+          test "$status" -eq 1

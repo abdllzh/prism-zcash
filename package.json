@@ -1,0 +1,35 @@
+{
+  "name": "@prism/zcash",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Offline testnet ZIP 321 verification and privacy checks",
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "main": "./sdk.js",
+  "types": "./sdk.d.ts",
+  "exports": {
+    ".": {
+      "types": "./sdk.d.ts",
+      "import": "./sdk.mjs",
+      "require": "./sdk.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test test.js v4.test.js"
+  },
+  "files": [
+    "sdk.js",
+    "sdk.mjs",
+    "sdk.d.ts",
+    "core.js",
+    "reference.js",
+    "vendor/lib.js",
+    "vendor/rust.js",
+    "vendor/*.LICENSE",
+    "vendor/RUST-NOTICES.txt",
+    "examples/ZIP321.LICENSE",
+    "SDK.md"
+  ]
+}

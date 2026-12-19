@@ -1,0 +1,11 @@
+Encoded wallet message
+Testnet only. Do not send.
+zcash:ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez?amount=1&memo=VGhpcyBpcyBhIHNpbXBsZSBtZW1vLg&message=Thank%20you%20for%20your%20purchase
+
+Payment #0
+ztestsapling10yy2ex5dcqkclhc7z7yrnjq2z6feyjad56ptwlfgmy77dmaqqrl9gyhprdx59qgmsnyfska2kez
+1 TAZ
+Receivers: Sapling
+Memo: "This is a simple memo."
+Label: ""
+Message: "Thank you for your purchase"

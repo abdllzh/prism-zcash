@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "cases": [
+    {
+      "id": 1,
+      "name": "Unified Address",
+      "expected": "agree",
+      "verdict": "agree",
+      "prism": true,
+      "rust": true,
+      "pass": true
+    },
+    {
+      "id": 2,
+      "name": "Two recipients",
+      "expected": "agree",
+      "verdict": "agree",
+      "prism": true,
+      "rust": true,
+      "pass": true
+    },
+    {
+      "id": 3,
+      "name": "Amount left open",
+      "expected": "policy",
+      "verdict": "policy",
+      "prism": false,
+      "rust": true,
+      "pass": true
+    },
+    {
+      "id": 4,
+      "name": "Memo on transparent output",
+      "expected": "reject",
+      "verdict": "reject",
+      "prism": false,
+      "rust": false,
+      "pass": true
+    },
+    {
+      "id": 5,
+      "name": "One zatoshi",
+      "expected": "agree",
+      "verdict": "agree",
+      "prism": true,
+      "rust": true,
+      "pass": true
+    },
+    {
+      "id": 6,
+      "name": "Duplicate amount",
+      "expected": "reject",
+      "verdict": "reject",
+      "prism": false,
+      "rust": false,
+      "pass": true
+    },
+    {
+      "id": 7,
+      "name": "Sparse indices",
+      "expected": "agree",
+      "verdict": "agree",
+      "prism": true,
+      "rust": true,
+      "pass": true
+    },
+    {
+      "id": 8,
+      "name": "Optional extension",
+      "expected": "policy",
+      "verdict": "policy",
+      "prism": false,
+      "rust": true,
+      "pass": true
+    },
+    {
+      "id": 9,
+      "name": "512-byte memo",
+      "expected": "agree",
+      "verdict": "agree",
+      "prism": true,
+      "rust": true,
+      "pass": true
+    },
+    {
+      "id": 10,
+      "name": "513-byte memo",
+      "expected": "reject",
+      "verdict": "reject",
+      "prism": false,
+      "rust": false,
+      "pass": true
+    },
+    {
+      "id": 11,
+      "name": "Unknown required field",
+      "expected": "reject",
+      "verdict": "reject",
+      "prism": false,
+      "rust": false,
+      "pass": true
+    },
+    {
+      "id": 12,
+      "name": "Encoded wallet message",
+      "expected": "agree",
+      "verdict": "agree",
+      "prism": true,
+      "rust": true,
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "result": "match",
+    "reason": null
+  },
+  {
+    "id": 2,
+    "result": "refused",
+    "reason": "uris.multiple-payments"
+  },
+  {
+    "id": 5,
+    "result": "match",
+    "reason": null
+  },
+  {
+    "id": 7,
+    "result": "refused",
+    "reason": "uris.multiple-payments"
+  },
+  {
+    "id": 9,
+    "result": "refused",
+    "reason": "uris.memo-too-long"
+  },
+  {
+    "id": 12,
+    "result": "match",
+    "reason": null
+  }
+]
