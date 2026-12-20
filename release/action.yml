@@ -1,0 +1,30 @@
+name: Prism Release Guard
+description: Check a bundled Zingo beta parser against the Prism public ZIP 321 suite
+inputs:
+  candidate:
+    description: Bundled beta build to evaluate (361 or 362)
+    required: true
+  policy:
+    description: Use integrity or strict
+    required: false
+    default: integrity
+runs:
+  using: composite
+  steps:
+    - name: Replay 256 requests and attach a Markdown comparison
+      shell: bash
+      env:
+        BUILD: ${{ inputs.candidate }}
+        POLICY: ${{ inputs.policy }}
+      run: |
+        set -eu
+        args=()
+        case "$POLICY" in
+          integrity) ;;
+          strict) args+=(--require-all) ;;
+          *) echo "Expected integrity or strict" >&2; exit 2 ;;
+        esac
+        result=0
+        node "$GITHUB_ACTION_PATH/../release-check.cjs" "$BUILD" "${args[@]}" --markdown >> "$GITHUB_STEP_SUMMARY" || result=$?
+        echo "Prism decision exit $result"
+        exit "$result"

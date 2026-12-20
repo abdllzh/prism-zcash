@@ -1,6 +1,6 @@
 {
   "parsers": [
-    "Prism 5.0",
+    "Prism 6.0",
     "Rust zip321 0.8.0",
     "Zingo β 3.1.0-361",
     "Zingo β 3.1.1-362"
@@ -11,7 +11,7 @@
     "differences": 10,
     "versionChanges": 8
   },
-  "digest": "9f8b6666bed9596843bb8748683a28765f1c985561c8f897a286f90cabb3d955",
+  "digest": "93c6cb8464ad39447703d5bc73a7522549bff6caae4430c376bd392056a66523",
   "outliers": [
     {
       "id": "sap-en-512",

@@ -117,12 +117,19 @@ const Bench = (() => {
       $('rays').append(path)
     })
     let reason = 'All four parsers returned matching payment fields.'
-    if (r.changed && r.outcomes[2].reason === 'count' && r.outcomes[3].reason === 'uris.multiple-payments')
+    if (
+      r.changed &&
+      r.outcomes[2].reason === 'count' &&
+      r.outcomes[3].reason === 'uris.multiple-payments'
+    )
       reason = 'Beta 361 returns only the first payment. Beta 362 refuses the whole request.'
     else if (r.outcomes.slice(2).every((v) => v.reason === 'uris.memo-too-long'))
       reason =
         'Both Zingo parsers limit decoded text to 511 UTF-16 units. Try the same byte count in Cyrillic.'
-    else if (r.differs) reason = r.id ? 'Parser results differ. Inspect the report.' : 'Parser results differ for this local memo.'
+    else if (r.differs)
+      reason = r.id
+        ? 'Parser results differ. Inspect the report.'
+        : 'Parser results differ for this local memo.'
     text('diagnosis', reason)
     $('bug').disabled = !r.id || editing
   }
@@ -157,7 +164,9 @@ const Bench = (() => {
           b.onclick = () => {
             const key = id === 'alphabets' ? v : r.key
             const bytes = id === 'byteSteps' ? v : r.bytes
-            choose(rows.find((x) => x.key === key && x.bytes === bytes && x.receiver === r.receiver))
+            choose(
+              rows.find((x) => x.key === key && x.bytes === bytes && x.receiver === r.receiver),
+            )
           }
         }
       }
@@ -243,8 +252,12 @@ const Bench = (() => {
     const seq = ticket
     const result = await Matrix.report(active.id)
     if (seq !== ticket) return
+    showReport(active.id, result, 'Compatibility report')
+  }
+  function showReport(id, result, title) {
     reportText = result
-    reportID = active.id
+    reportID = id
+    text('reportTitle', title)
     text('reportBody', result)
     $('reportDialog').showModal()
   }
@@ -273,6 +286,8 @@ const Bench = (() => {
   async function execute() {
     if (busy) return
     busy = true
+    GuardView.pending('Running the public suite…')
+    $('guardRun').disabled = true
     $('runMatrix').disabled = $('bug').disabled = $('getResults').disabled = true
     $('home').setAttribute('aria-busy', 'true')
     try {
@@ -280,13 +295,16 @@ const Bench = (() => {
         text('runState', n + ' / ' + total)
         await new Promise((resolve) => setTimeout(resolve, 15))
       })
+      GuardView.load(list)
       rows = list
       reset()
       text('runState', '✓ Completed locally')
     } catch (e) {
+      GuardView.pending('Check failed. No release decision.')
       text('runState', 'Run failed · ' + e.message)
     } finally {
       $('home').removeAttribute('aria-busy')
+      $('guardRun').disabled = false
       $('runMatrix').disabled = false
       $('getResults').disabled = !rows.length
       busy = false
@@ -295,6 +313,19 @@ const Bench = (() => {
   $('runMatrix').onclick = execute
   execute()
   return {
+    showReport,
+    openCase(id) {
+      const row = rows.find((r) => r.id === id)
+      if (!row || busy) return
+      navigate('home')
+      filter = 'cases'
+      page = 0
+      $('group').value = ''
+      $('query').value = id
+      score()
+      choose(row)
+      $('bench').scrollIntoView({ block: 'center' })
+    },
     refresh() {
       if (!rows.length) return
       score()

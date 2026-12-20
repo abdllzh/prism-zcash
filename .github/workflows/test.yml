@@ -30,3 +30,21 @@ jobs:
           status=0
           node check.js --png examples/extra.png < examples/expected.txt || status=$?
           test "$status" -eq 1
+      - name: Gate beta 362 and publish the release report
+        uses: ./release
+        with:
+          candidate: '362'
+          policy: integrity
+      - name: Verify the partial result and strict policy controls
+        shell: bash
+        run: |
+          set -eu
+          expect_block() {
+            local code=0
+            node release-check.cjs "$@" || code=$?
+            test "$code" -eq 1
+          }
+          expect_block 361
+          expect_block 361 --require-all
+          expect_block 362 --require-all
+          node release-check.cjs 362 --markdown | diff -u examples/release-362.md -

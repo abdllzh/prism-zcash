@@ -1,8 +1,8 @@
-# Prism SDK 5.0 · local distribution
+# Prism SDK 6.0 · local distribution
 
 Use Node 22+ and the supplied tarball. No registry publication or API key required.
 
-    npm install --offline ./prism-zcash-5.0.0.tgz
+    npm install --offline ./prism-zcash-6.0.0.tgz
 
 JavaScript (ESM) and TypeScript use the same named exports. CommonJS consumers can use require('@prism/zcash'). Always treat exceptions as a blocked checkout.
 

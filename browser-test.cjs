@@ -22,7 +22,12 @@ const assert = require('node:assert/strict')
     await page.goto(require('node:url').pathToFileURL(app).href)
 
     await page.waitForSelector('#home:not([aria-busy]) [data-metric="cases"]')
-    assert.deepEqual(await page.locator('#scoreboard b').allTextContents(), ['256', '246', '10', '8'])
+    assert.deepEqual(await page.locator('#scoreboard b').allTextContents(), [
+      '256',
+      '246',
+      '10',
+      '8',
+    ])
     assert.equal(await page.locator('.parser .refused').count(), 2)
     await page.click('[data-value="ru"]')
     assert.deepEqual(await page.locator('#byteMetrics b').allTextContents(), ['512', '256', '256'])
@@ -47,7 +52,30 @@ const assert = require('node:assert/strict')
     const data = await exportCheck('#getResults', 'matrix.json')
     assert.equal(JSON.parse(data).results.length, 256)
     assert.doesNotMatch(data, /private@example|zcash:|ztestsapling1/)
-    await page.click('#undoMemo')
+    await page.click('#guardTab')
+    assert.deepEqual(await page.locator('.verdict').allTextContents(), ['BLOCK', 'PASS'])
+    assert.equal(await page.locator('#guardDiff tbody tr').count(), 10)
+    assert.equal(await page.innerText('#guardCommand'), 'node release-check.cjs 362')
+    await page.click('#guardReport')
+    const release = await exportCheck('#saveBug', 'release.md')
+    assert.equal(release, fs.readFileSync(join(__dirname, 'examples/release-362.md'), 'utf8'))
+    assert.doesNotMatch(release, /private@example|zcash:|ztestsapling1/)
+    await page.click('#closeReport')
+    await page.click('#onlyTransitions')
+    assert.equal(await page.locator('#guardDiff tbody tr').count(), 8)
+    await page.click('#reverseBuilds')
+    assert.deepEqual(await page.locator('.verdict').allTextContents(), ['PASS', 'BLOCK'])
+    await page.click('#strict')
+    assert.equal(await page.innerText('#guardCommand'), 'node release-check.cjs 361 --require-all')
+    assert.deepEqual(await page.locator('.verdict').allTextContents(), ['BLOCK', 'BLOCK'])
+    await page.click('#guardRun')
+    await page.waitForSelector('#guardData:not([hidden])')
+    assert.deepEqual(await page.locator('.verdict').allTextContents(), ['BLOCK', 'BLOCK'])
+    await page.click('#reverseBuilds')
+    await page.click('#integrity')
+    await page.click('#guardDiff tbody tr:first-child button')
+    assert.equal(await page.innerText('#caseToken'), 'sap-pair-1')
+    await page.click('#clearFilters')
     await page.click('[data-metric="versionChanges"]')
     assert.equal(await page.locator('#runs tbody tr').count(), 8)
     assert.match(await page.innerText('#diagnosis'), /first payment/)
@@ -69,6 +97,12 @@ const assert = require('node:assert/strict')
       await page.selectOption('#lang', language)
       for (const width of [375, 768, 1280]) {
         await page.setViewportSize({ width, height: 900 })
+        await page.click('#guardTab')
+        assert.ok(
+          await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          'guard ' + language + width,
+        )
+        await page.click('#homeTab')
         assert.ok(
           await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           language + width,

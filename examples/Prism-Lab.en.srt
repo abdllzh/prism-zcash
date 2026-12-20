@@ -11,84 +11,83 @@ Two Zcash memos. 512 bytes each.
 Only one passed all four checks. Why?
 
 4
-00:00:09,542 --> 00:00:13,292
-Prism Lab tests Zcash payment links offline.
+00:00:09,542 --> 00:00:14,208
+Prism Lab tests Zcash payment
+links before a wallet release.
 
 5
-00:00:13,292 --> 00:00:16,542
+00:00:14,208 --> 00:00:17,458
 Let’s run 256 test cases.
 
 6
-00:00:16,542 --> 00:00:20,083
+00:00:17,458 --> 00:00:21,000
 All four agree on 246 of them.
 
 7
-00:00:20,083 --> 00:00:23,083
+00:00:21,000 --> 00:00:24,000
 Let’s open the ten where they disagree.
 
 8
-00:00:23,083 --> 00:00:26,167
+00:00:24,000 --> 00:00:27,083
 Both Zingo parsers reject the Latin memo.
 
 9
-00:00:26,167 --> 00:00:28,292
+00:00:27,083 --> 00:00:29,208
 Now I’ll switch to Cyrillic.
 
 10
-00:00:28,292 --> 00:00:32,958
+00:00:29,208 --> 00:00:33,875
 Still 512 bytes. This time, all four agree.
 
 11
-00:00:32,958 --> 00:00:37,625
-Here’s why.
-Both Zingo versions count units of UTF-16.
+00:00:33,875 --> 00:00:39,542
+Zingo counts units of UTF-16.
+The Latin memo is one over the limit.
 
 12
-00:00:37,625 --> 00:00:43,417
-The Latin memo takes 512 units. The limit is 511.
-
-13
-00:00:43,417 --> 00:00:47,042
-The Cyrillic one takes just 256.
-
-14
-00:00:47,042 --> 00:00:50,917
+00:00:39,542 --> 00:00:43,417
 Remove one Latin letter, and that memo passes too.
 
+13
+00:00:43,417 --> 00:00:48,167
+Now open Release Guard.
+Both versions have the same number of matches.
+
+14
+00:00:48,167 --> 00:00:51,542
+But look at these eight requests,
+each with two payments.
+
 15
-00:00:50,917 --> 00:00:53,458
-Watch what changed between versions.
+00:00:51,542 --> 00:00:56,250
+The older parser returns only the first payment.
+That blocks the build.
 
 16
-00:00:53,458 --> 00:00:56,500
-These eight requests each contain two payments.
+00:00:56,250 --> 00:01:00,500
+The newer one refuses the whole request.
+No partial result.
 
 17
-00:00:56,500 --> 00:00:59,708
-The older parser returns just the first payment.
+00:01:00,500 --> 00:01:06,167
+If your product needs every case to work,
+switch to strict mode. Both builds fail.
 
 18
-00:00:59,708 --> 00:01:02,708
-The newer one refuses the whole request.
+00:01:06,167 --> 00:01:10,208
+Download a report with the exact cases and commands.
 
 19
-00:01:02,708 --> 00:01:04,833
-That may be intentional.
+00:01:10,208 --> 00:01:16,542
+Run the same check in continuous integration.
+A blocked build exits with code one.
 
 20
-00:01:04,833 --> 00:01:07,958
-Share the report with a teammate.
-
-21
-00:01:07,958 --> 00:01:12,125
-One command, and they can reproduce the same result.
-
-22
-00:01:12,125 --> 00:01:16,542
+00:01:16,542 --> 00:01:20,958
 Prism tests parser code.
 It simulates Zingo’s address checks.
 
-23
-00:01:16,542 --> 00:01:21,333
+21
+00:01:20,958 --> 00:01:26,167
 Try Prism Lab on GitHub.
-Start with those two letters.
+Compare two releases offline.

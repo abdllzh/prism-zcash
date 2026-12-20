@@ -15,7 +15,7 @@ html = html.replace(/<script src="([^"]+)"><\/script>/g, (_, name) => {
   scripts.push(digest(code))
   return '<script>' + code + '</script>'
 })
-if (scripts.length !== 14) throw Error('Expected fourteen local scripts')
+if (scripts.length !== 16) throw Error('Expected sixteen local scripts')
 const styles = source('style.css')
 html = html
   .replace(/<link rel="stylesheet" href="style.css"\s*\/?>/, () => '<style>' + styles + '</style>')

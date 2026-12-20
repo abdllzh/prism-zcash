@@ -1,6 +1,7 @@
 'use strict'
 const pages = {
   home: 'homeTab',
+  guard: 'guardTab',
   lab: 'labTab',
   inspector: 'qrTab',
   wallet: 'walletTab',
@@ -367,6 +368,7 @@ $('lang').onchange = () => {
   renderWallet()
   story(sample)
   Bench.refresh()
+  GuardView.refresh()
 }
 story(sample)
 renderWallet()

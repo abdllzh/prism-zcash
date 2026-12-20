@@ -1,23 +1,21 @@
 Can you tell Latin from Cyrillic?
 Two Zcash memos. 512 bytes each.
 Only one passed all four checks. Why?
-Prism Lab tests Zcash payment links offline.
+Prism Lab tests Zcash payment links before a wallet release.
 Let’s run 256 test cases.
 All four agree on 246 of them.
 Let’s open the ten where they disagree.
 Both Zingo parsers reject the Latin memo.
 Now I’ll switch to Cyrillic.
 Still 512 bytes. This time, all four agree.
-Here’s why. Both Zingo versions count units of UTF-16.
-The Latin memo takes 512 units. The limit is 511.
-The Cyrillic one takes just 256.
+Zingo counts units of UTF-16. The Latin memo is one over the limit.
 Remove one Latin letter, and that memo passes too.
-Watch what changed between versions.
-These eight requests each contain two payments.
-The older parser returns just the first payment.
-The newer one refuses the whole request.
-That may be intentional.
-Share the report with a teammate.
-One command, and they can reproduce the same result.
+Now open Release Guard. Both versions have the same number of matches.
+But look at these eight requests, each with two payments.
+The older parser returns only the first payment. That blocks the build.
+The newer one refuses the whole request. No partial result.
+If your product needs every case to work, switch to strict mode. Both builds fail.
+Download a report with the exact cases and commands.
+Run the same check in continuous integration. A blocked build exits with code one.
 Prism tests parser code. It simulates Zingo’s address checks.
-Try Prism Lab on GitHub. Start with those two letters.
+Try Prism Lab on GitHub. Compare two releases offline.

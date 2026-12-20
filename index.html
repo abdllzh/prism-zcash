@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; form-action 'none'; base-uri 'none'"
     />
-    <title>Prism Lab 5.0 · ZIP 321 compatibility</title>
+    <title>Prism Lab 6.0 · ZIP 321 compatibility</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -20,7 +20,7 @@
           >Prism Lab</strong
         >
         <div class="switcher">
-          <button id="homeTab">Workbench</button><button id="labTab">Fixtures</button
+          <button id="homeTab">Workbench</button><button id="guardTab">Release Guard</button><button id="labTab">Fixtures</button
           ><button id="qrTab">QR inspector</button><button id="walletTab">Wallets</button
           ><button id="docsTab">Developers</button>
         </div>
@@ -39,7 +39,7 @@
       <div id="home">
         <div class="lead">
           <div>
-            <div class="overline">ZCASH &nbsp; / &nbsp; ZIP 321 &nbsp; / &nbsp; V5.0</div>
+            <div class="overline">ZCASH &nbsp; / &nbsp; ZIP 321 &nbsp; / &nbsp; V6.0</div>
             <h1>Parser compatibility</h1>
             <p>Compare one payment request across four parsers before release.</p>
           </div>
@@ -104,6 +104,7 @@
           <span>Two Zingo beta parsers use simulated address checks. No device or funds involved.</span
           ><button id="bug">View report ↗</button>
         </div>
+        <button class="guardLink" data-page="guard"><b>Release Guard</b><span>Compare builds and review blocking cases →</span></button>
         <section class="resultsBox" id="resultsBox">
           <div class="row">
             <strong>Generated cases</strong>
@@ -174,6 +175,54 @@
             </button>
           </div>
         </details>
+      </div>
+      <div id="guard" hidden>
+        <div class="lead">
+          <div>
+            <div class="overline">ZCASH &nbsp; / &nbsp; ZIP 321 &nbsp; / &nbsp; V6.0</div>
+            <h1>Release Guard</h1>
+            <p>Compare two Zingo parsers on the same 256 public requests.</p>
+          </div>
+          <div class="guardActions">
+            <button id="guardRun">Run again ↻</button>
+            <button id="guardReport" disabled>Release report ↗</button>
+          </div>
+        </div>
+        <div id="guardStatus" role="status"></div>
+        <div id="guardData" hidden>
+          <section class="guardBar">
+            <div class="guardSwitch" role="group" aria-label="Release policy">
+              <button id="integrity" aria-pressed="true">Integrity</button>
+              <button id="strict" aria-pressed="false">Strict</button>
+            </div>
+            <span id="guardRule"></span>
+            <button id="reverseBuilds">⇄ Swap builds</button>
+          </section>
+          <div class="guardCards" aria-live="polite">
+            <section id="guardBefore"></section>
+            <section id="guardAfter"></section>
+          </div>
+          <div class="releaseStrip">
+            <div><b id="guardHeadline"></b><p id="guardExplain"></p></div>
+            <div><code id="guardCommand"></code><button id="copyGuard">Copy command</button></div>
+          </div>
+          <p class="guardNote">Public fixtures only. Zingo address checks are simulated. PASS applies only to this policy.</p>
+          <section class="guardTable">
+            <div class="row">
+              <strong>Cases to review</strong>
+              <div class="guardSwitch">
+                <button id="allOutliers" aria-pressed="true">All exceptions</button>
+                <button id="onlyTransitions" aria-pressed="false">Changes only</button>
+              </div>
+            </div>
+            <div class="tableWrap"><table id="guardDiff"></table></div>
+          </section>
+          <details class="guardDetails">
+            <summary>Policy and test scope</summary>
+            <p>Both modes block partial results, changed fields and unexpected refusals. Integrity allows a multi-payment refusal on the eight two-payment cases and a length refusal on the two 512-byte ASCII memos. Strict requires every case to match. Both references must agree, and the full test set must run.</p>
+            <p>Open a case ID to inspect the public fixture in Workbench. Reports exclude custom text. No device or transaction is involved.</p>
+          </details>
+        </div>
       </div>
       <div id="lab" hidden>
         <div class="hero">
@@ -436,7 +485,7 @@
         <section class="db docs">
           <h2>TypeScript SDK</h2>
           <p>Install the local package in your project.</p>
-          <code>npm install --offline ./prism-zcash-5.0.0.tgz</code>
+          <code>npm install --offline ./prism-zcash-6.0.0.tgz</code>
           <pre class="snippet" id="snippet"></pre>
           <div class="cta">
             <button id="copyCode" class="solid">Copy example</button
@@ -497,7 +546,7 @@ node check.js --png examples/extra.png &lt; examples/expected.txt</pre
     </dialog>
     <dialog id="reportDialog">
       <div class="row">
-        <strong>Compatibility report</strong><button id="closeReport">Close ×</button>
+        <strong id="reportTitle">Compatibility report</strong><button id="closeReport">Close ×</button>
       </div>
       <pre id="reportBody"></pre>
       <button class="solid" id="saveBug">Download Markdown ↓</button>
@@ -509,6 +558,7 @@ node check.js --png examples/extra.png &lt; examples/expected.txt</pre
         to filter the table. Select a row to inspect it. The eight version changes are a subset of
         differences. Custom memo text never enters reports.
       </p>
+      <p>In Release Guard, switch between Integrity and Strict. Swap builds to check either release. Download the report for exact versions, non-matching cases and reproduction commands.</p>
       <p>
         In Fixtures, click a test, or paste your own URI. Rust parses ZIP 321 requests. Prism adds rules
         for fixed-price testnet checkouts. Only built-in cases appear in the suite export.
@@ -549,6 +599,8 @@ node check.js --png examples/extra.png &lt; examples/expected.txt</pre
     <script src="lab.js"></script>
     <script src="vendor/zingo.js"></script>
     <script src="matrix.js"></script>
+    <script src="guard.js"></script>
+    <script src="guard-ui.js"></script>
     <script src="bench.js"></script>
     <script src="site.js"></script>
   </body>

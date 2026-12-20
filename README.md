@@ -1,18 +1,21 @@
-# Prism Lab 5.0 · ZIP 321 parser compatibility
+# Prism Lab 6.0 · Release Guard for ZIP 321
 
 **Zcash Build Weekend 2026 · VI — Developer Tools & Infrastructure · MIT**
 
-[Watch the 1m 21s demo](demo.mp4) · [English subtitles](examples/Prism-Lab.en.srt) · [Read the transcript](examples/demo-transcript.txt) · [Reproduce the findings](compat/README.md) · [Source](https://github.com/abdllzh/prism-zcash)
+[Watch the 1m 26s demo](demo.mp4) · [English subtitles](examples/Prism-Lab.en.srt) · [Read the transcript](examples/demo-transcript.txt) · [Reproduce the findings](compat/README.md) · [Source](https://github.com/abdllzh/prism-zcash)
 
-Two memos take exactly 512 bytes. A request with 512 Latin letters is refused by both tested Zingo parsers. A request with 256 Cyrillic letters passes the same checks. Prism Lab makes this difference visible and gives a wallet developer a command to reproduce it.
+**Both Zingo parsers match 246 of 256 payment requests. Would you ship either build?** On eight two-payment requests, beta 361 returns only the first payment. Beta 362 refuses the whole request. Prism Lab compares the actual parser code offline and lets a wallet developer set a release policy.
 
-**Try it in a minute.** Download and extract the source ZIP, open [index.html](index.html) in Chrome and switch from English to Русский in the Unicode lab. Watch the byte and UTF-16 counts. Then click **Version changes** and **View report**. No server, login, transaction or wallet is required.
+**Try it in a minute.** Extract the source ZIP, open [index.html](index.html) in Chrome and select **Release Guard**. Click **Swap builds** to see a rollback blocked. Switch to **Strict** to require every case to match. Open **Release report** or click a case ID to inspect the payment request. No server, login, transaction or wallet is required.
 
-![Prism Lab with the 512-byte Latin memo selected](examples/home.png)
+![Release Guard compares the two parser versions and explains each exception](examples/release.png)
 
-| Generated public testnet inputs | All four match | Differences | Of those, changes between versions |
-| ---: | ---: | ---: | ---: |
-| 256 | 246 | 10 | 8 |
+| Zingo Mobile beta | Matches | Partial results | Refusals | Integrity | Strict |
+| --- | ---: | ---: | ---: | --- | --- |
+| 3.1.0-361 | 246 | 8 | 2 | BLOCK | BLOCK |
+| 3.1.1-362 | 246 | 0 | 10 | PASS | BLOCK |
+
+**Integrity** blocks changed or incomplete payments and unexpected refusals. It allows explicit multi-payment refusals on the eight pairs and a memo-length refusal on the two 512-byte ASCII cases. **Strict** blocks all refusals too. A pass applies only to the selected policy and these two bundled revisions. [See the generated report and pinned source revisions](examples/release-362.md).
 
 Counts apply to this deterministic fixture set only. A difference may be a deliberate policy. The two Zingo builds run locally with a simulated address check. No physical wallet behavior is claimed. No sponsor challenge or hosted app is claimed.
 
@@ -27,6 +30,8 @@ Wallet developers use the workbench to test 256 generated cases. They can also r
 Checkout developers can compare a trusted test invoice with the PNG or link their product actually displays. They can reproduce the check in CI, including a case where just one zatoshi changes. A report identifies which payment and field changed without copying raw payment details into an issue tracker.
 
 ### How the workbench works
+
+![Prism Lab with the 512-byte Latin memo selected](examples/home.png)
 
 1. The generator creates 200 memo cases, 32 amount cases, 16 labels with messages and eight two-payment requests. Each uses public testnet addresses. The two baseline decoders must agree before an input reaches the Zingo parsers.
 2. The same URI runs through beta 361 and beta 362. Results compare payment count, address, amount, memo, label and message. “1 of 2” means the parser returned only one target. “Refused” means an explicit refusal. Neither describes a signed transaction.
@@ -80,6 +85,18 @@ Open index.html directly in Chrome. Optional single-file build from the reposito
 
     node standalone.js > Prism.html
 
+### Check a parser release
+
+Run these commands individually in the project root. The candidate is the specified beta, compared with the other bundled build. An exit code of 0 means pass, 1 means blocked and 2 means invalid arguments or a check that could not run.
+
+    node release-check.cjs 362                    # 0
+    node release-check.cjs 361                    # 1
+    node release-check.cjs 362 --require-all      # 1
+    node release-check.cjs 362 --markdown
+    node release-check.cjs 362 --json
+
+### Inspect individual cases
+
 Run from the project root. The first command prints the 256-case summary and outliers. The next two regenerate individual Markdown reports. The fourth checks all results against the committed baseline and exits nonzero on drift.
 
     node matrix.cjs
@@ -106,7 +123,14 @@ For text-only checks, pipe one URI to validate it or two newline-separated URIs 
 
 ### GitHub Actions
 
-The repository root is a reusable composite action, with an example in [.github/workflows/test.yml](.github/workflows/test.yml). After checkout and Node 24 setup, add this step inside the Prism repository. To reuse it elsewhere replace ./ with the published action repository pinned to its full reviewed commit. Only run on trusted test artifacts.
+The [release action](release/action.yml) writes the decision and each exception to the GitHub job summary. After checkout and Node 24 setup, use this step in Prism. Set policy to `strict` for the all-match requirement. In another repository, use `abdllzh/prism-zcash/release@<reviewed-full-commit-sha>` with an actual pinned SHA. The action checks the two bundled parsers. It does not automatically discover a wallet in your repository.
+
+    - uses: ./release
+      with:
+        candidate: '362'
+        policy: integrity
+
+The repository root is a separate reusable composite action, with an example in [.github/workflows/test.yml](.github/workflows/test.yml). After checkout and Node 24 setup, add this step inside the Prism repository. To reuse it elsewhere replace ./ with the published action repository pinned to its full reviewed commit. Only run on trusted test artifacts.
 
     - uses: ./
       with:
@@ -119,7 +143,7 @@ The workflow checks the generated corpus, rebuilds both Zingo parsers from pinne
 
     npm test
 
-Expect **72 passing tests**. These cover both supported published ZIP 321 examples, the unsupported custom-asset example, all ten published invalid examples, address checks, the 512-byte boundary, Unicode, sparse indices, report contents and real PNG files. Recreate fixtures with node examples/generate.js.
+Expect **82 passing tests**. These cover both supported published ZIP 321 examples, the unsupported custom-asset example, all ten published invalid examples, address checks, the 512-byte boundary, Unicode, sparse indices, report contents, real PNG files, both release policies, unexpected refusals and incomplete runs. Recreate fixtures with node examples/generate.js.
 
 The optional browser test uses installed Google Chrome. Run in a temporary checkout with npm access for the test dependency.
 
@@ -134,8 +158,9 @@ The optional [Zingo parser replay](compat/README.md) runs separately from the of
 
 1. Click **Run 256 cases** and **Differences**. With the 512 B English preset, both Zingo builds return `uris.memo-too-long`. Switch to Русский. Both accept. Return to English and select 511 B. All four agree.
 2. Select **Version changes**. Choose the first two-payment sample. Check the older one-target output and newer whole-request refusal. **View report** and **Download Markdown**. Compare the result with `node matrix.cjs --case sap-pair-1`.
-3. Optional control in **Fixtures**. Select 09 and 10. The two reference parsers accept 512 ASCII bytes and reject 513. The latter sits outside the 256-case corpus.
-4. For the QR inspector, use the Sapling sample, download the PNG, open Compare and reimport it. Change one zatoshi to see the difference. No funds are needed.
+3. Open **Release Guard**. Select **Strict** and download the **Release report**. Compare it with `node release-check.cjs 362 --require-all --markdown`. Both builds have ten blocking cases. The command intentionally exits 1.
+4. Optional control in **Fixtures**. Select 09 and 10. The two reference parsers accept 512 ASCII bytes and reject 513. The latter sits outside the 256-case corpus.
+5. For the QR inspector, use the Sapling sample, download the PNG, open Compare and reimport it. Change one zatoshi to see the difference. No funds are needed.
 
 ## 7. Privacy, trust and limits
 
@@ -148,6 +173,8 @@ The optional [Zingo parser replay](compat/README.md) runs separately from the of
 ## 8. Sources, licenses and AI
 
 The first prototype and three revisions were created during the December 19 session. The first two iterations focused on invoice comparison. After seeing a related ZecGuard post in the event group, we focused the third iteration on reproducible parser compatibility checks. The fourth iteration adds the wallet evidence, user interface, camera, scanner, SDK and demonstration. No ZecGuard code was used. No pre-existing team project was imported. Masud requested the project, provided the entrant name and requested successive improvements. OpenAI Codex selected the concept, wrote the implementation, tests and documentation, and produced the demo from browser captures with synthetic speech and captions. No manual implementation or independent review by the entrant is claimed.
+
+Version 6 was developed on December 20 during Build Weekend. Masud requested the release upgrade and updated demo. Codex implemented the Release Guard interface, policies, CLI, GitHub Action, tests and documentation, and produced the revised video with the same synthetic voice. The browser, CLI and action share one decision function.
 
 Version 5 was developed on December 20 during Build Weekend. Masud requested the shift to parser compatibility, version comparison and a new demo. Codex implemented the generator, replay harness, workbench, CI checks, tests and updated video. The demo combines browser captures with animated diagrams, pointer movements and English captions. Masud selected the shorter cut and the synthetic English voice. Codex generated the narration locally with [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) using the af_heart voice. The terminal sequence displays a formatted excerpt of the actual local command output.
 
