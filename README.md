@@ -2,7 +2,7 @@
 
 **Zcash Build Weekend 2026 · VI — Developer Tools & Infrastructure · MIT**
 
-[Watch the 1m 40s demo](demo.mp4) · [English subtitles](examples/Prism-Lab.en.srt) · [Read the transcript](examples/demo-transcript.txt) · [Reproduce the findings](compat/README.md) · [Source](https://github.com/abdllzh/prism-zcash)
+[Watch the 1m 49s demo](demo.mp4) · [English subtitles](examples/Prism-Lab.en.srt) · [Read the transcript](examples/demo-transcript.txt) · [Reproduce the findings](compat/README.md) · [Source](https://github.com/abdllzh/prism-zcash)
 
 Two memos take exactly 512 bytes. A request with 512 Latin letters is refused by both tested Zingo parsers. A request with 256 Cyrillic letters passes the same checks. Prism Lab makes this difference visible and gives a wallet developer a command to reproduce it.
 
@@ -149,7 +149,7 @@ The optional [Zingo parser replay](compat/README.md) runs separately from the of
 
 The first prototype and three revisions were created during the December 19 session. The first two iterations focused on invoice comparison. After seeing a related ZecGuard post in the event group, we focused the third iteration on reproducible parser compatibility checks. The fourth iteration adds the wallet evidence, user interface, camera, scanner, SDK and demonstration. No ZecGuard code was used. No pre-existing team project was imported. Masud requested the project, provided the entrant name and requested successive improvements. OpenAI Codex selected the concept, wrote the implementation, tests and documentation, and produced the demo from browser captures with synthetic speech and captions. No manual implementation or independent review by the entrant is claimed.
 
-Version 5 was developed on December 20 during Build Weekend. Masud requested the shift to parser compatibility, version comparison and a new demo. Codex implemented the generator, replay harness, workbench, CI checks, tests and updated video. The video uses captured browser states with edited pointer movement, zooms, captions and synthetic speech. Narration was generated locally using Piper with the [LJSpeech medium voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD). The terminal sequence displays a formatted excerpt of the actual local command output.
+Version 5 was developed on December 20 during Build Weekend. Masud requested the shift to parser compatibility, version comparison and a new demo. Codex implemented the generator, replay harness, workbench, CI checks, tests and updated video. The demo combines browser captures with animated diagrams, pointer movements and English captions. Masud chose the synthetic English voice. Codex generated the narration locally with [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) using the af_heart voice. The terminal sequence displays a formatted excerpt of the actual local command output.
 
 The browser and CLI include two [MIT-licensed Zingo parsers and local adapters](compat/README.md). The standalone six-case replay uses separate test glue. The SDK does not include these parsers. See [third-party notices](vendor/ZINGO-NOTICES.txt).
 

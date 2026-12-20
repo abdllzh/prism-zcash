@@ -1,18 +1,27 @@
-Two Zcash memos. Exactly 512 bytes each.
-One passes every check. The other gets two refusals. Why?
-This is Prism Lab. It compares payment requests before a developer ships a checkout.
-I’ll run 256 public test cases, right here in the browser.
-All four parsers agree on 246 cases. Let’s look at the ten differences.
-Here’s a memo made of 512 Latin letters.
-Prism and the Zcash Rust library accept it. Both Zingo parsers refuse it.
-Now I switch to Cyrillic. The size stays at 512 bytes.
-But the text now takes just 256 units in UTF-16. All four agree.
-The Zingo code checks a limit of 511 of those units.
-Watch what happens when I remove one Latin letter. It passes.
-What changed between versions? Let’s filter the results.
-Eight requests contain two payments. The older parser returns only the first.
-The newer one refuses the entire request. That can be a deliberate policy.
-Here’s a report I can share. It gives another developer one command to repeat the test.
-I’ll run it now. Same input, same difference.
-These are parser tests with simulated address checks. No wallet or funds are involved.
-Try Prism Lab offline. Start with the 512-byte case.
+These two letters look exactly the same.
+One is Latin. The other is Cyrillic.
+Now fill two Zcash memos, using exactly 512 bytes each.
+Only one passed all four checks. Why?
+Prism Lab shows developers how different parsers read the same Zcash payment link.
+It runs right here in the browser, offline.
+Let’s run 256 test cases.
+All four agree on 246 of them.
+Let’s open the ten where they disagree.
+Here’s the Latin example. Watch the two Zingo parsers.
+Both reject the memo.
+Now I’ll switch to Cyrillic.
+Still 512 bytes. This time, all four agree.
+Here’s why. Both Zingo versions count units of UTF-16.
+The Latin memo takes 512 units. The limit is 511.
+The Cyrillic one takes just 256.
+Remove one Latin letter, and that memo passes too.
+There’s another difference that matters for checkout developers.
+These eight requests each contain two payments.
+The older parser returns just the first payment.
+The newer one refuses the whole request.
+That could be intentional. Either way, developers need to know.
+Share the report with a teammate.
+One command, and they can reproduce the same result.
+Prism tests parser code. It simulates Zingo’s address checks.
+No wallet connection. No funds sent.
+Try Prism Lab on GitHub. Start with those two letters.
