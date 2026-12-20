@@ -1,27 +1,23 @@
-These two letters look exactly the same.
-One is Latin. The other is Cyrillic.
-Now fill two Zcash memos, using exactly 512 bytes each.
+Can you tell Latin from Cyrillic?
+Two Zcash memos. 512 bytes each.
 Only one passed all four checks. Why?
-Prism Lab shows developers how different parsers read the same Zcash payment link.
-It runs right here in the browser, offline.
+Prism Lab tests Zcash payment links offline.
 Let’s run 256 test cases.
 All four agree on 246 of them.
 Let’s open the ten where they disagree.
-Here’s the Latin example. Watch the two Zingo parsers.
-Both reject the memo.
+Both Zingo parsers reject the Latin memo.
 Now I’ll switch to Cyrillic.
 Still 512 bytes. This time, all four agree.
 Here’s why. Both Zingo versions count units of UTF-16.
 The Latin memo takes 512 units. The limit is 511.
 The Cyrillic one takes just 256.
 Remove one Latin letter, and that memo passes too.
-There’s another difference that matters for checkout developers.
+Watch what changed between versions.
 These eight requests each contain two payments.
 The older parser returns just the first payment.
 The newer one refuses the whole request.
-That could be intentional. Either way, developers need to know.
+That may be intentional.
 Share the report with a teammate.
 One command, and they can reproduce the same result.
 Prism tests parser code. It simulates Zingo’s address checks.
-No wallet connection. No funds sent.
 Try Prism Lab on GitHub. Start with those two letters.

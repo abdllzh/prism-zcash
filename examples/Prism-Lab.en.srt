@@ -1,115 +1,94 @@
 1
-00:00:00,000 --> 00:00:03,292
-These two letters look exactly the same.
+00:00:00,000 --> 00:00:02,583
+Can you tell Latin from Cyrillic?
 
 2
-00:00:03,292 --> 00:00:06,625
-One is Latin. The other is Cyrillic.
+00:00:02,583 --> 00:00:06,208
+Two Zcash memos. 512 bytes each.
 
 3
-00:00:06,625 --> 00:00:12,417
-Now fill two Zcash memos,
-using exactly 512 bytes each.
-
-4
-00:00:12,417 --> 00:00:15,917
+00:00:06,208 --> 00:00:09,542
 Only one passed all four checks. Why?
 
+4
+00:00:09,542 --> 00:00:13,292
+Prism Lab tests Zcash payment links offline.
+
 5
-00:00:15,917 --> 00:00:22,000
-Prism Lab shows developers how different
-parsers read the same Zcash payment link.
-
-6
-00:00:22,000 --> 00:00:24,958
-It runs right here in the browser, offline.
-
-7
-00:00:24,958 --> 00:00:28,500
+00:00:13,292 --> 00:00:16,542
 Let’s run 256 test cases.
 
-8
-00:00:28,500 --> 00:00:32,375
+6
+00:00:16,542 --> 00:00:20,083
 All four agree on 246 of them.
 
-9
-00:00:32,375 --> 00:00:35,458
+7
+00:00:20,083 --> 00:00:23,083
 Let’s open the ten where they disagree.
 
-10
-00:00:35,458 --> 00:00:39,750
-Here’s the Latin example.
-Watch the two Zingo parsers.
+8
+00:00:23,083 --> 00:00:26,167
+Both Zingo parsers reject the Latin memo.
 
-11
-00:00:39,750 --> 00:00:41,833
-Both reject the memo.
-
-12
-00:00:41,833 --> 00:00:44,083
+9
+00:00:26,167 --> 00:00:28,292
 Now I’ll switch to Cyrillic.
 
-13
-00:00:44,083 --> 00:00:49,167
+10
+00:00:28,292 --> 00:00:32,958
 Still 512 bytes. This time, all four agree.
 
-14
-00:00:49,167 --> 00:00:54,292
+11
+00:00:32,958 --> 00:00:37,625
 Here’s why.
 Both Zingo versions count units of UTF-16.
 
-15
-00:00:54,292 --> 00:01:00,542
+12
+00:00:37,625 --> 00:00:43,417
 The Latin memo takes 512 units. The limit is 511.
 
-16
-00:01:00,542 --> 00:01:04,333
+13
+00:00:43,417 --> 00:00:47,042
 The Cyrillic one takes just 256.
 
-17
-00:01:04,333 --> 00:01:08,500
+14
+00:00:47,042 --> 00:00:50,917
 Remove one Latin letter, and that memo passes too.
 
-18
-00:01:08,500 --> 00:01:12,417
-There’s another difference that
-matters for checkout developers.
+15
+00:00:50,917 --> 00:00:53,458
+Watch what changed between versions.
 
-19
-00:01:12,417 --> 00:01:15,667
+16
+00:00:53,458 --> 00:00:56,500
 These eight requests each contain two payments.
 
-20
-00:01:15,667 --> 00:01:19,208
+17
+00:00:56,500 --> 00:00:59,708
 The older parser returns just the first payment.
 
-21
-00:01:19,208 --> 00:01:22,500
+18
+00:00:59,708 --> 00:01:02,708
 The newer one refuses the whole request.
 
-22
-00:01:22,500 --> 00:01:27,208
-That could be intentional.
-Either way, developers need to know.
+19
+00:01:02,708 --> 00:01:04,833
+That may be intentional.
 
-23
-00:01:27,208 --> 00:01:30,500
+20
+00:01:04,833 --> 00:01:07,958
 Share the report with a teammate.
 
-24
-00:01:30,500 --> 00:01:34,917
+21
+00:01:07,958 --> 00:01:12,125
 One command, and they can reproduce the same result.
 
-25
-00:01:34,917 --> 00:01:39,833
+22
+00:01:12,125 --> 00:01:16,542
 Prism tests parser code.
 It simulates Zingo’s address checks.
 
-26
-00:01:39,833 --> 00:01:43,375
-No wallet connection. No funds sent.
-
-27
-00:01:43,375 --> 00:01:48,792
+23
+00:01:16,542 --> 00:01:21,333
 Try Prism Lab on GitHub.
 Start with those two letters.
