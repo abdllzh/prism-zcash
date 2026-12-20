@@ -1,6 +1,6 @@
 {
   "name": "@prism/zcash",
-  "version": "6.0.0",
+  "version": "0.0.0-local",
   "private": true,
   "description": "Offline testnet ZIP 321 verification and privacy checks",
   "engines": {
@@ -17,7 +17,7 @@
     }
   },
   "scripts": {
-    "test": "node --test test.js v4.test.js v5.test.js v6.test.js && node matrix.cjs --check"
+    "test": "node --test test.js v4.test.js v5.test.js release.test.js && node matrix.cjs --check"
   },
   "files": [
     "sdk.js",

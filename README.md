@@ -1,8 +1,8 @@
-# Prism Lab 6.0 · Release Guard for ZIP 321
+# Prism Lab · Release Guard for ZIP 321
 
 **Zcash Build Weekend 2026 · VI — Developer Tools & Infrastructure · MIT**
 
-[Watch the 1m 26s demo](demo.mp4) · [English subtitles](examples/Prism-Lab.en.srt) · [Read the transcript](examples/demo-transcript.txt) · [Reproduce the findings](compat/README.md) · [Source](https://github.com/abdllzh/prism-zcash)
+[Watch the 1m 26s demo](https://t.me/zcashkz/595/1723) · [Local MP4](demo.mp4) · [English subtitles](examples/Prism-Lab.en.srt) · [Read the transcript](examples/demo-transcript.txt) · [Reproduce the findings](compat/README.md) · [Source](https://github.com/abdllzh/prism-zcash)
 
 **Both Zingo parsers match 246 of 256 payment requests. Would you ship either build?** On eight two-payment requests, beta 361 returns only the first payment. Beta 362 refuses the whole request. Prism Lab compares the actual parser code offline and lets a wallet developer set a release policy.
 
@@ -46,7 +46,7 @@ Checkout developers can compare a trusted test invoice with the PNG or link thei
 - **Scan QR** on Workbench or Fixtures reads a code into a custom test. In the inspector it compares against the current invoice. Camera permission is optional. Chrome may require a secure context. A PNG or JPEG also works. Live decoding was exercised with a virtual QR feed and a denied-permission fallback. Physical camera behavior is unverified.
 - **Privacy scanner** flags possible emails, phone numbers and invisible characters, and shows which text fields are readable. It distinguishes a transparent output from a Unified Address with a transparent fallback. Pattern matching can miss sensitive data or produce false alarms. Review all fields before sharing.
 - **Wallets** separates an actual parser replay, release-note policies and your session observations. See [method, sources and limits](compat/README.md). The six-case Wallets table is a recorded subset. The Workbench runs the parsers afresh. A parser refusal does not establish what a device displays.
-- **Developers** includes an executable mismatch example. See the [SDK](SDK.md) and [local donation page](examples/donation.html). Run `npm pack --offline --ignore-scripts` in this checkout to create the installable archive. The package is private and unpublished.
+- **Developers** includes an executable mismatch example. See the [SDK](SDK.md) and [local donation page](examples/donation.html). Run `npm pack --offline --ignore-scripts` in this checkout to create the installable archive, then rename it to `prism-zcash.tgz`. The package is private and unpublished.
 - **Interface** includes light and dark themes and English, Russian, Kazakh and Kyrgyz controls. Some help, protocol diagnostics and developer text remain in English. Translations need native-speaker review.
 
 ## 3. Zcash integration
@@ -174,7 +174,7 @@ The optional [Zingo parser replay](compat/README.md) runs separately from the of
 
 The first prototype and three revisions were created during the December 19 session. The first two iterations focused on invoice comparison. After seeing a related ZecGuard post in the event group, we focused the third iteration on reproducible parser compatibility checks. The fourth iteration adds the wallet evidence, user interface, camera, scanner, SDK and demonstration. No ZecGuard code was used. No pre-existing team project was imported. Masud requested the project, provided the entrant name and requested successive improvements. OpenAI Codex selected the concept, wrote the implementation, tests and documentation, and produced the demo from browser captures with synthetic speech and captions. No manual implementation or independent review by the entrant is claimed.
 
-Version 6 was developed on December 20 during Build Weekend. Masud requested the release upgrade and updated demo. Codex implemented the Release Guard interface, policies, CLI, GitHub Action, tests and documentation, and produced the revised video with the same synthetic voice. The browser, CLI and action share one decision function.
+Release Guard was developed on December 20 during Build Weekend. Masud requested the release upgrade and updated demo. Codex implemented the Release Guard interface, policies, CLI, GitHub Action, tests and documentation, and produced the revised video with the same synthetic voice. The browser, CLI and action share one decision function.
 
 Version 5 was developed on December 20 during Build Weekend. Masud requested the shift to parser compatibility, version comparison and a new demo. Codex implemented the generator, replay harness, workbench, CI checks, tests and updated video. The demo combines browser captures with animated diagrams, pointer movements and English captions. Masud selected the shorter cut and the synthetic English voice. Codex generated the narration locally with [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) using the af_heart voice. The terminal sequence displays a formatted excerpt of the actual local command output.
 

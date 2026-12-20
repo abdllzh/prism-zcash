@@ -5,7 +5,7 @@ const Matrix = (() => {
   const s = browser ? Suite : require('./suite.js')
   const z = browser ? ZingoLab : require('./vendor/zingo.js')
   z.setFixtures([p.example, p.transparent, s.unified])
-  const versions = ['Prism 6.0', 'Rust zip321 0.8.0', 'Zingo β 3.1.0-361', 'Zingo β 3.1.1-362']
+  const versions = ['Prism', 'Rust zip321 0.8.0', 'Zingo β 3.1.0-361', 'Zingo β 3.1.1-362']
   const presets = {
     en: ['English', 'a'],
     ru: ['Русский', 'а'],
@@ -167,7 +167,7 @@ const Matrix = (() => {
     if (!item) throw Error('Only built-in examples can be exported.')
     const r = await run(item)
     return [
-      '# Prism Lab 6.0 · ZIP 321 compatibility report',
+      '# Prism Lab · ZIP 321 compatibility report',
       '',
       'Public testnet fixture `' + r.id + '` · ' + r.receiver + ' · ' + r.count + ' payment(s)',
       'Memo size in UTF-8 bytes / UTF-16 code units / Unicode code points — ' +
@@ -184,7 +184,7 @@ const Matrix = (() => {
       '',
       '## Reproduce',
       '',
-      'From the Prism Lab 6.0 checkout with Node 24, run',
+      'From the Prism Lab checkout with Node 24, run',
       '',
       '    node matrix.cjs --case ' + r.id,
       '',

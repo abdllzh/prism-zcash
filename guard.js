@@ -87,7 +87,7 @@ const ReleaseGuard = (() => {
   }
   function markdown(r) {
     const lines = [
-      '# Prism Lab 6.0 · ZIP 321 release review',
+      '# Prism Lab · ZIP 321 release review',
       '',
       '**' +
         r.after.decision +

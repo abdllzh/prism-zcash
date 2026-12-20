@@ -14,7 +14,7 @@ async function main() {
   if (args.includes('--json')) console.log(JSON.stringify(result, null, 2))
   else if (args.includes('--markdown')) process.stdout.write(guard.markdown(result))
   else {
-    console.log('Prism Lab 6.0 / ' + result.policy + ' / ' + result.cases + ' public testnet cases')
+    console.log('Prism Lab / ' + result.policy + ' / ' + result.cases + ' public testnet cases')
     for (const b of [result.before, result.after]) {
       console.log(
         'Beta ' +

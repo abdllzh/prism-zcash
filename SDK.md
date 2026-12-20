@@ -1,8 +1,8 @@
-# Prism SDK 6.0 · local distribution
+# Prism SDK · local distribution
 
-Use Node 22+ and the supplied tarball. No registry publication or API key required.
+Use Node 22+. From the Prism checkout, run `npm pack --offline --ignore-scripts`. Rename the generated archive to `prism-zcash.tgz` and copy it to your project. Then install it from that directory. No registry publication or API key required.
 
-    npm install --offline ./prism-zcash-6.0.0.tgz
+    npm install --offline ./prism-zcash.tgz
 
 JavaScript (ESM) and TypeScript use the same named exports. CommonJS consumers can use require('@prism/zcash'). Always treat exceptions as a blocked checkout.
 
