@@ -12,7 +12,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test test.js v4.test.js
+      - run: npm test
+      - name: Verify the two parser builds and the original six cases
+        working-directory: compat/zingo
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit
+          node bundle.cjs --check
+          npm test
       - run: node check.js --suite
       - uses: ./
         with:

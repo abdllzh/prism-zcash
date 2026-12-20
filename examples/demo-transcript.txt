@@ -1,15 +1,18 @@
-A checkout shows the right total. But who gets paid? Prism checks Zcash payment requests before you publish them.
-Here, a single invoice becomes two payments. The total stays exactly the same. Prism flags the extra recipient.
-The second address is transparent. You can inspect each output and save a report without the addresses or amounts.
-There is another risk. Anyone who sees a payment link can read its memo. Prism spots a possible email before you share it.
-Let's build a testnet request with a Unified Address. Prism shows the receiver types and reads back the generated code.
-Now I download the image and load it as a checkout would. Every field matches the invoice.
-Change the amount by one zatoshi. The comparison fails, even at the smallest unit.
-The lab runs twelve cases locally through two parsers, including the Zcash Rust library compiled to WebAssembly.
-An open donation link is valid. But a checkout with a fixed price needs an amount. Prism explains the difference.
-Here both parsers accept two recipients. That does not mean every wallet handles this request.
-We tested six fixtures against the Zingo Mobile parser with a simulated address check. It refused both multi-payment cases.
-The database separates parser results from release notes. You can record your own wallet previews without sending funds.
-Developers can run the same checks from TypeScript or block a mismatched image in continuous integration.
-In this local donation page, the original request passes. Switch to a split payment and the page holds the release.
-Prism checks what a code asks you to pay. It never needs a wallet key, and it never sends money.
+Two Zcash memos. Exactly 512 bytes each.
+One passes every check. The other gets two refusals. Why?
+This is Prism Lab. It compares payment requests before a developer ships a checkout.
+I’ll run 256 public test cases, right here in the browser.
+All four parsers agree on 246 cases. Let’s look at the ten differences.
+Here’s a memo made of 512 Latin letters.
+Prism and the Zcash Rust library accept it. Both Zingo parsers refuse it.
+Now I switch to Cyrillic. The size stays at 512 bytes.
+But the text now takes just 256 units in UTF-16. All four agree.
+The Zingo code checks a limit of 511 of those units.
+Watch what happens when I remove one Latin letter. It passes.
+What changed between versions? Let’s filter the results.
+Eight requests contain two payments. The older parser returns only the first.
+The newer one refuses the entire request. That can be a deliberate policy.
+Here’s a report I can share. It gives another developer one command to repeat the test.
+I’ll run it now. Same input, same difference.
+These are parser tests with simulated address checks. No wallet or funds are involved.
+Try Prism Lab offline. Start with the 512-byte case.

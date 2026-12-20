@@ -1,14 +1,20 @@
-# Prism 4.0 · ZIP 321 compatibility lab
+# Prism Lab 5.0 · ZIP 321 parser compatibility
 
 **Zcash Build Weekend 2026 · VI — Developer Tools & Infrastructure · MIT**
 
-Offline review build. No sponsor challenge claimed. Open index.html locally.
+[Watch the 1m 40s demo](demo.mp4) · [English subtitles](examples/Prism-Lab.en.srt) · [Read the transcript](examples/demo-transcript.txt) · [Reproduce the findings](compat/README.md) · [Source](https://github.com/abdllzh/prism-zcash)
 
-Can a valid Zcash link still be wrong for a checkout? Yes. A donation link can omit its amount, a fixed-price order needs a price, and two perfectly valid requests can send money to different recipients. Prism helps developers tell these cases apart before shipping a QR.
+Two memos take exactly 512 bytes. A request with 512 Latin letters is refused by both tested Zingo parsers. A request with 256 Cyrillic letters passes the same checks. Prism Lab makes this difference visible and gives a wallet developer a command to reproduce it.
 
-**Quick review** · Open [index.html](index.html) locally. Select **Inspect this split** to see a 0.05 TAZ invoice turn into two payments of 0.04 and 0.01. The total still matches. Open **Lab** and click **Amount left open**, then **Memo on transparent output**. Look at the two different outcomes. Choose **Unified Address** to see its receivers and download a test QR. [Watch the walkthrough](demo.mp4).
+**Try it in a minute.** Download and extract the source ZIP, open [index.html](index.html) in Chrome and switch from English to Русский in the Unicode lab. Watch the byte and UTF-16 counts. Then click **Version changes** and **View report**. No server, login, transaction or wallet is required.
 
-![Prism shows the same invoice total split across two addresses](examples/home.png)
+![Prism Lab with the 512-byte Latin memo selected](examples/home.png)
+
+| Generated public testnet inputs | All four match | Differences | Of those, changes between versions |
+| ---: | ---: | ---: | ---: |
+| 256 | 246 | 10 | 8 |
+
+Counts apply to this deterministic fixture set only. A difference may be a deliberate policy. The two Zingo builds run locally with a simulated address check. No physical wallet behavior is claimed. No sponsor challenge or hosted app is claimed.
 
 ## 1. Team
 
@@ -16,16 +22,25 @@ Masud Abdullazhanov — solo entrant and project lead. The development disclosur
 
 ## 2. Who uses Prism?
 
-Wallet developers can run twelve offline compatibility cases, inspect a custom link and take test QR images into their own testnet builds. Each case compares a JavaScript checkout policy with the actual Rust parser compiled into the client. The suite labels describe **parser results**, never simulated wallet results.
+Wallet developers use the workbench to test 256 generated cases. They can also run twelve separate hand-written examples under Fixtures, inspect a custom link and take test QR images into their own testnet builds. Each case compares a JavaScript checkout policy with the actual Rust parser compiled into the client. The suite labels describe **parser results**, never simulated wallet results.
 
 Checkout developers can compare a trusted test invoice with the PNG or link their product actually displays. They can reproduce the check in CI, including a case where just one zatoshi changes. A report identifies which payment and field changed without copying raw payment details into an issue tracker.
 
-### What changed in 4.0
+### How the workbench works
 
-- **Home** links an animated payment diagram to the inspector. Band widths use the amount share with a minimum visible stroke. Beyond four outputs the diagram groups the remainder after the first three. Inspect the full list below it. Pause the motion or enable reduced motion in the OS.
-- **Scan QR** on Home or Lab reads a code into a custom test. In the inspector it compares against the current invoice. Camera permission is optional. Chrome may require a secure context. A PNG or JPEG also works. Live decoding was exercised with a virtual QR feed and a denied-permission fallback. Physical camera behavior is unverified.
+1. The generator creates 200 memo cases, 32 amount cases, 16 labels with messages and eight two-payment requests. Each uses public testnet addresses. The two baseline decoders must agree before an input reaches the Zingo parsers.
+2. The same URI runs through beta 361 and beta 362. Results compare payment count, address, amount, memo, label and message. “1 of 2” means the parser returned only one target. “Refused” means an explicit refusal. Neither describes a signed transaction.
+3. Switch between Latin, Russian, Kazakh, Kyrgyz and emoji samples at fixed UTF-8 sizes. Each preset repeats a representative character and fills leftover bytes with ASCII. **Edit locally** supports your own text against the public Sapling example. Use test data. Custom inputs do not enter exports.
+4. Use the four summary buttons to filter, then narrow by case group or ID. Selecting a row reloads the case. **View report** generates Markdown from that public fixture. **Export JSON** saves the full set of results, regardless of the current filter.
+
+![Same two-recipient request, different responses from the two Zingo beta builds](examples/version.png)
+
+### Additional developer tools
+
+- **QR tools & privacy examples** at the bottom of Workbench links an animated payment diagram to the inspector. Band widths use the amount share with a minimum visible stroke. Beyond four outputs the diagram groups the remainder after the first three. Inspect the full list below it. Pause the motion or enable reduced motion in the OS.
+- **Scan QR** on Workbench or Fixtures reads a code into a custom test. In the inspector it compares against the current invoice. Camera permission is optional. Chrome may require a secure context. A PNG or JPEG also works. Live decoding was exercised with a virtual QR feed and a denied-permission fallback. Physical camera behavior is unverified.
 - **Privacy scanner** flags possible emails, phone numbers and invisible characters, and shows which text fields are readable. It distinguishes a transparent output from a Unified Address with a transparent fallback. Pattern matching can miss sensitive data or produce false alarms. Review all fields before sharing.
-- **Wallets** separates an actual parser replay, release-note policies and your session observations. See [method, sources and limits](compat/README.md). The pinned Zingo parser rejected a 512-byte ASCII memo accepted by both lab parsers. A parser refusal does not establish what a device displays.
+- **Wallets** separates an actual parser replay, release-note policies and your session observations. See [method, sources and limits](compat/README.md). The six-case Wallets table is a recorded subset. The Workbench runs the parsers afresh. A parser refusal does not establish what a device displays.
 - **Developers** includes an executable mismatch example. See the [SDK](SDK.md) and [local donation page](examples/donation.html). Run `npm pack --offline --ignore-scripts` in this checkout to create the installable archive. The package is private and unpublished.
 - **Interface** includes light and dark themes and English, Russian, Kazakh and Kyrgyz controls. Some help, protocol diagnostics and developer text remain in English. Translations need native-speaker review.
 
@@ -65,7 +80,15 @@ Open index.html directly in Chrome. Optional single-file build from the reposito
 
     node standalone.js > Prism.html
 
-Run the lab outside a browser. Expected output is 12 passing cases with a zero exit status. This JSON contains only built-in tests.
+Run from the project root. The first command prints the 256-case summary and outliers. The next two regenerate individual Markdown reports. The fourth checks all results against the committed baseline and exits nonzero on drift.
+
+    node matrix.cjs
+    node matrix.cjs --case sap-en-512
+    node matrix.cjs --case sap-pair-1
+    node matrix.cjs --check
+    node matrix.cjs --json
+
+Run the separate 12-case reference suite, including expected negative and policy cases. Expected exit status is zero.
 
     node check.js --suite
 
@@ -90,13 +113,13 @@ The repository root is a reusable composite action, with an example in [.github/
         expected: examples/expected.txt
         image: examples/match.png
 
-The workflow also checks that the extra payment returns exactly 1. The CLI commands were exercised locally. See the Actions tab for hosted workflow results.
+The workflow checks the generated corpus, rebuilds both Zingo parsers from pinned sources, runs the separate six-case replay and checks that the extra payment returns exactly 1. The CLI commands were exercised locally. See the Actions tab for hosted workflow results.
 
 ## 6. Tests and demo
 
-    node --test test.js v4.test.js
+    npm test
 
-Expect **62 passing tests**. These cover both supported published ZIP 321 examples, the unsupported custom-asset example, all ten published invalid examples, address checks, the 512-byte boundary, Unicode, sparse indices, report contents and real PNG files. Recreate fixtures with node examples/generate.js.
+Expect **72 passing tests**. These cover both supported published ZIP 321 examples, the unsupported custom-asset example, all ten published invalid examples, address checks, the 512-byte boundary, Unicode, sparse indices, report contents and real PNG files. Recreate fixtures with node examples/generate.js.
 
 The optional browser test uses installed Google Chrome. Run in a temporary checkout with npm access for the test dependency.
 
@@ -105,16 +128,14 @@ The optional browser test uses installed Google Chrome. Run in a temporary check
 
 The test blocks HTTP requests from the page, exercises image download and import, compares an extra-payment fixture, checks a JSON export and verifies layout width at 375 pixels.
 
-The optional [Zingo parser replay](compat/README.md) runs separately from the 62 offline tests. Its dependency lockfile is under compat/zingo.
+The optional [Zingo parser replay](compat/README.md) runs separately from the offline tests. Its dependency lockfile is under compat/zingo.
 
 ### Reproduce the demo
 
-1. From Home open the split example and inspect both recipients. Try the privacy example and find the example email. In the lab compare **Amount left open** with **Memo on transparent output**. Rust accepts the first. Both reject the second.
-2. Open **Two recipients**. Check both decoded outputs and the total of 124.245 TAZ. Select **Unified Address** and check the three receiver badges.
-3. **Open in inspector**. Enter 0.01 TAZ and a short Unicode memo. Download the PNG, select **Compare QR or link** and reimport the file. Expect a match.
-4. Click **Reindex**. Payment #0 moves to #7 with no change in value or recipient. Try **+1 zatoshi** and **Extra payment**. Both must fail with the changed fields identified.
-5. Save the report and verify that no recipient or memo appears. In the CLI try both PNG fixtures. No funds are needed.
-6. Open Wallets and inspect case 09. Run the Developers sample and open examples/donation.html. Switch from Original QR to Split QR to see the release blocked.
+1. Click **Run 256 cases** and **Differences**. With the 512 B English preset, both Zingo builds return `uris.memo-too-long`. Switch to Русский. Both accept. Return to English and select 511 B. All four agree.
+2. Select **Version changes**. Choose the first two-payment sample. Check the older one-target output and newer whole-request refusal. **View report** and **Download Markdown**. Compare the result with `node matrix.cjs --case sap-pair-1`.
+3. Optional control in **Fixtures**. Select 09 and 10. The two reference parsers accept 512 ASCII bytes and reject 513. The latter sits outside the 256-case corpus.
+4. For the QR inspector, use the Sapling sample, download the PNG, open Compare and reimport it. Change one zatoshi to see the difference. No funds are needed.
 
 ## 7. Privacy, trust and limits
 
@@ -128,7 +149,9 @@ The optional [Zingo parser replay](compat/README.md) runs separately from the 62
 
 The first prototype and three revisions were created during the December 19 session. The first two iterations focused on invoice comparison. After seeing a related ZecGuard post in the event group, we focused the third iteration on reproducible parser compatibility checks. The fourth iteration adds the wallet evidence, user interface, camera, scanner, SDK and demonstration. No ZecGuard code was used. No pre-existing team project was imported. Masud requested the project, provided the entrant name and requested successive improvements. OpenAI Codex selected the concept, wrote the implementation, tests and documentation, and produced the demo from browser captures with synthetic speech and captions. No manual implementation or independent review by the entrant is claimed.
 
-The separate Zingo replay includes [MIT-licensed upstream code and local test adapters](compat/README.md). It is excluded from the browser and SDK bundles.
+Version 5 was developed on December 20 during Build Weekend. Masud requested the shift to parser compatibility, version comparison and a new demo. Codex implemented the generator, replay harness, workbench, CI checks, tests and updated video. The video uses captured browser states with edited pointer movement, zooms, captions and synthetic speech. Narration was generated locally using Piper with the [LJSpeech medium voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD). The terminal sequence displays a formatted excerpt of the actual local command output.
+
+The browser and CLI include two [MIT-licensed Zingo parsers and local adapters](compat/README.md). The standalone six-case replay uses separate test glue. The SDK does not include these parsers. See [third-party notices](vendor/ZINGO-NOTICES.txt).
 
 The bundled Rust module comes from the adapter in reference/src/lib.rs. It has no host imports and uses a bounded input buffer. WebAssembly must be enabled. The checked-in artifact works offline. See [Rust licenses](vendor/RUST-NOTICES.txt) and [locked versions](reference/Cargo.lock). To rebuild with Rust 1.93.0 installed and registry access available, run from the repo root:
 
@@ -136,7 +159,7 @@ The bundled Rust module comes from the adapter in reference/src/lib.rs. It has n
     RUSTFLAGS="--remap-path-prefix=$HOME=/build" cargo build --locked --release --target wasm32-unknown-unknown --manifest-path reference/Cargo.toml
     node reference/pack.cjs
     cargo run --locked --manifest-path reference/Cargo.toml --example fixture
-    node --test test.js v4.test.js
+    npm test
 
 The last Cargo command prints the testnet fixture used in suite.js. The lockfile pins the exact build, including document-features 0.2.8, for which Cargo warns of future compiler incompatibility. The project uses the checked versions and does not claim full support for newer ZIP revisions.
 

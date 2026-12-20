@@ -366,6 +366,7 @@ $('lang').onchange = () => {
   compare()
   renderWallet()
   story(sample)
+  Bench.refresh()
 }
 story(sample)
 renderWallet()

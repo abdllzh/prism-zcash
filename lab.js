@@ -177,7 +177,7 @@ $('saveSuite').onclick = () =>
     'data:application/json;charset=utf-8,' +
       encodeURIComponent(
         JSON.stringify(
-          { engine: 'zip321 0.8.0', profile: 'Prism testnet v4', cases: results },
+          { engine: 'zip321 0.8.0', profile: 'Prism testnet v5', cases: results },
           null,
           2,
         ),

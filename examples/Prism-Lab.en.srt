@@ -1,0 +1,81 @@
+1
+00:00:00,000 --> 00:00:05,100
+Two Zcash memos. Exactly 512 bytes each.
+
+2
+00:00:05,100 --> 00:00:10,450
+One passes every check. The other gets two refusals. Why?
+
+3
+00:00:10,450 --> 00:00:16,600
+This is Prism Lab. It compares payment
+requests before a developer ships a checkout.
+
+4
+00:00:16,600 --> 00:00:22,400
+I’ll run 256 public test cases,
+right here in the browser.
+
+5
+00:00:22,400 --> 00:00:28,900
+All four parsers agree on 246 cases.
+Let’s look at the ten differences.
+
+6
+00:00:28,900 --> 00:00:33,000
+Here’s a memo made of 512 Latin letters.
+
+7
+00:00:33,000 --> 00:00:39,200
+Prism and the Zcash Rust library accept it.
+Both Zingo parsers refuse it.
+
+8
+00:00:39,200 --> 00:00:44,300
+Now I switch to Cyrillic. The size stays at 512 bytes.
+
+9
+00:00:44,300 --> 00:00:52,950
+But the text now takes just 256
+units in UTF-16. All four agree.
+
+10
+00:00:52,950 --> 00:00:57,750
+The Zingo code checks a limit of 511 of those units.
+
+11
+00:00:57,750 --> 00:01:02,250
+Watch what happens when I remove
+one Latin letter. It passes.
+
+12
+00:01:02,250 --> 00:01:06,450
+What changed between versions? Let’s filter the results.
+
+13
+00:01:06,450 --> 00:01:11,950
+Eight requests contain two payments.
+The older parser returns only the first.
+
+14
+00:01:11,950 --> 00:01:17,400
+The newer one refuses the entire request.
+That can be a deliberate policy.
+
+15
+00:01:17,400 --> 00:01:23,850
+Here’s a report I can share. It gives another
+developer one command to repeat the test.
+
+16
+00:01:23,850 --> 00:01:27,850
+I’ll run it now. Same input, same difference.
+
+17
+00:01:27,850 --> 00:01:33,950
+These are parser tests with simulated address checks.
+No wallet or funds are involved.
+
+18
+00:01:33,950 --> 00:01:40,050
+Try Prism Lab offline. Start with the 512-byte case.

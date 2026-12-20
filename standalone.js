@@ -15,7 +15,7 @@ html = html.replace(/<script src="([^"]+)"><\/script>/g, (_, name) => {
   scripts.push(digest(code))
   return '<script>' + code + '</script>'
 })
-if (scripts.length !== 11) throw Error('Expected eleven local scripts')
+if (scripts.length !== 14) throw Error('Expected fourteen local scripts')
 const styles = source('style.css')
 html = html
   .replace(/<link rel="stylesheet" href="style.css"\s*\/?>/, () => '<style>' + styles + '</style>')
@@ -24,6 +24,7 @@ html = html
 const licenses = [
   'LICENSE',
   'vendor/base.LICENSE',
+  'vendor/ZINGO-NOTICES.txt',
   'vendor/RUST-NOTICES.txt',
   'vendor/jsqr.LICENSE',
   'vendor/hashes.LICENSE',

@@ -1453,3 +1453,565 @@ a,
     grid-column: span 3;
   }
 }
+/* Prism Lab workbench */
+:root {
+  --violet: #5248be;
+  --ice: #edecff;
+}
+.dark {
+  --violet: #cbc6ff;
+  --ice: #393658;
+}
+body {
+  background: #f6f7fa;
+}
+header {
+  background: var(--surface);
+}
+.bar {
+  gap: 10px;
+}
+.brand {
+  font-size: 24px;
+  letter-spacing: -1.1px;
+  white-space: nowrap;
+}
+.brand path:last-child {
+  fill: #8276fc;
+}
+.switcher {
+  background: none;
+  gap: 5px;
+}
+.switcher button {
+  color: var(--muted);
+}
+.switcher [aria-pressed='true'],
+.dark .switcher [aria-pressed='true'] {
+  background: var(--ice);
+  color: var(--violet);
+  box-shadow: none;
+}
+.lead,
+.scoreboard,
+.scoreboard button,
+.langset,
+.steps,
+.parser,
+.benchFoot,
+.filterRow,
+#runMatrix {
+  display: flex;
+  align-items: center;
+}
+.lead,
+.benchFoot,
+.parser {
+  justify-content: space-between;
+  gap: 14px;
+}
+.lead {
+  margin: 34px 0 24px;
+}
+.lead h1 {
+  font-size: clamp(32px, 4vw, 51px);
+  line-height: 1.03;
+}
+.lead p {
+  margin-top: 11px;
+}
+.overline,
+#caseToken,
+#runState,
+#range,
+#inputNotice {
+  font:
+    12px/1.45 ui-monospace,
+    monospace;
+}
+.overline {
+  font-weight: 700;
+  color: var(--violet);
+  margin-bottom: 11px;
+  letter-spacing: 1.15px;
+}
+.runBox {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+#runMatrix,
+#applyMemo {
+  background: #5949d7;
+  padding: 15px 21px;
+  color: #fff;
+  white-space: nowrap;
+  border-radius: 13px;
+  box-shadow: 0 5px 12px #41389a19;
+}
+#runMatrix:hover,
+#applyMemo:hover {
+  background: #4232ba;
+  text-decoration: none;
+}
+#runState {
+  min-height: 18px;
+}
+.scoreboard {
+  gap: 12px;
+  margin-bottom: 18px;
+  min-height: 78px;
+}
+.scoreboard button {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 15px 16px;
+  justify-content: start;
+  gap: 12px;
+  font-weight: 500;
+  text-align: left;
+  line-height: 1.24;
+  color: var(--muted);
+}
+.scoreboard button[aria-pressed='true'] {
+  border-color: var(--violet);
+  background: var(--ice);
+  color: var(--violet);
+}
+.scoreboard b {
+  font-size: 31px;
+  font-weight: 650;
+  letter-spacing: -1.25px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.scoreboard button:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 8px;
+  background: #8c80ee;
+}
+.scoreboard .matched:before {
+  background: #30956f;
+}
+.scoreboard .differences:before {
+  background: #e88253;
+}
+.scoreboard .versionChanges:before {
+  background: #e4b131;
+}
+#bench {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 16px;
+}
+#bench section,
+.resultsBox {
+  padding: 24px;
+  border-radius: 20px;
+  min-height: 0;
+  box-shadow: 0 3px 8px #17143904;
+}
+#home strong {
+  letter-spacing: -0.035em;
+  font-size: 20px;
+}
+#caseToken {
+  color: var(--violet);
+  background: var(--ice);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+.langset,
+.steps {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.langset {
+  margin: 17px 0 12px;
+}
+.langset button,
+.steps button {
+  padding: 7px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.langset [aria-pressed='true'],
+.steps [aria-pressed='true'] {
+  color: var(--violet);
+  background: var(--ice);
+  border-color: var(--ice);
+}
+#inputPrompt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+#editMemo,
+#bug,
+#clearFilters,
+#getResults,
+#otherInput button {
+  color: var(--violet);
+  font-size: 13px;
+}
+#memoTest {
+  font:
+    16px/1.45 ui-monospace,
+    monospace;
+  padding: 10px 14px;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+  resize: none;
+  word-break: break-all;
+  background: var(--surface);
+}
+#memoTest:read-only {
+  color: var(--muted);
+  background: transparent;
+}
+#byteMetrics {
+  justify-content: start;
+  margin: 15px 0;
+  gap: 0;
+}
+#byteMetrics > div {
+  flex: 1;
+}
+#byteMetrics > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+}
+#byteMetrics b {
+  font-size: 25px;
+  line-height: 1.12;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+#byteMetrics small {
+  font-size: 12px;
+}
+.steps button {
+  font: 12px monospace;
+  padding: 7px 10px;
+}
+#inputNotice {
+  color: var(--muted);
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+#readout,
+.dark #bench #readout {
+  background: radial-gradient(ellipse at 25% 60%, #302d56 0%, transparent 60%), #16172a;
+  color: #f6f5ff;
+  border: 1px solid #2a2d48;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+}
+#resultLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e7d7ff;
+}
+#resultLabel.drift {
+  color: #ffb08e;
+}
+#resultLabel.aligned {
+  color: #aeefa4;
+}
+.spectrum {
+  display: grid;
+  grid-template-columns: minmax(90px, 192px) 1fr;
+  align-items: center;
+  gap: 14px;
+}
+.spectrum svg {
+  width: 100%;
+  overflow: visible;
+}
+#parserList {
+  display: grid;
+  gap: 1px;
+}
+.parser {
+  font-size: 14px;
+  min-height: 44px;
+  border-bottom: 1px solid #ffffff20;
+}
+.parser:last-child {
+  border-bottom: none;
+}
+.parser b {
+  font-size: 12px;
+  line-height: 1.3;
+  padding: 5px 9px;
+  border-radius: 7px;
+}
+.parser .match {
+  color: #b2f2c4;
+  background: #99f7a41f;
+}
+.parser .different {
+  color: #ffdf85;
+  background: #ffdf8521;
+}
+.parser .refused {
+  color: #ffc1a1;
+  background: #f0906724;
+}
+#diagnosis {
+  padding: 14px 17px;
+  min-height: 70px;
+  border-radius: 12px;
+  background: #ffffff0d;
+  color: #edeafc;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  line-height: 1.44;
+}
+.benchFoot {
+  font-size: 13px;
+  margin: 4px 6px 14px;
+  color: var(--muted);
+}
+#bug {
+  white-space: nowrap;
+  font-size: 14px;
+}
+#otherInput pre,
+#reportBody {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 175px;
+  overflow: auto;
+  padding: 13px;
+  border-radius: 10px;
+  background: var(--well);
+}
+#otherInput pre {
+  font-size: 12px;
+}
+.payout {
+  margin-top: 22px;
+}
+.filterRow {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filterRow select,
+#query {
+  max-width: 100%;
+  width: auto;
+  min-width: 0;
+  min-height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  padding: 8px;
+}
+#query {
+  width: 178px;
+}
+#runs td,
+#runs th {
+  font-size: 13px;
+  min-width: 102px;
+  padding: 10px;
+}
+#runs th {
+  font-weight: 550;
+  color: var(--muted);
+}
+#runs tr[data-case] {
+  cursor: pointer;
+}
+#runs tr.activeRow,
+#runs tr[data-case]:hover {
+  background: var(--ice);
+}
+#runs button {
+  justify-content: start;
+  font-size: 14px;
+  padding: 2px 0;
+  text-align: left;
+}
+.out-match {
+  color: var(--forest);
+}
+.out-refused,
+.out-different {
+  color: var(--red);
+}
+#range {
+  color: var(--muted);
+}
+#prevCases,
+#nextCases {
+  font-size: 17px;
+  width: 30px;
+  padding: 3px;
+  border: 1px solid var(--line);
+}
+#reportDialog {
+  width: min(730px, 96%);
+}
+#reportBody {
+  max-height: 57vh;
+  font-size: 14px;
+}
+#moreTools > summary {
+  font-size: 15px;
+  color: var(--muted);
+}
+#moreTools .landing {
+  padding: 24px 0;
+}
+#home[aria-busy='true'] :is(.scoreboard, #bench, .resultsBox) {
+  opacity: 0.65;
+  pointer-events: none;
+}
+#home[aria-busy='true'] .spectrum {
+  opacity: 0.7;
+}
+@media (max-width: 1030px) {
+  #bench {
+    grid-template-columns: 1fr 1fr;
+  }
+  .spectrum {
+    grid-template-columns: 32% 1fr;
+  }
+  .scoreboard button {
+    padding: 13px;
+    gap: 7px;
+    font-size: 13px;
+  }
+  .parser {
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 830px) {
+  .lead,
+  .benchFoot,
+  .resultsBox > .row {
+    flex-wrap: wrap;
+  }
+  #bench {
+    grid-template-columns: 1fr;
+  }
+  .scoreboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .scoreboard button {
+    height: 100%;
+    padding: 9px;
+  }
+  .scoreboard b {
+    font-size: 24px;
+  }
+  #bench section,
+  .resultsBox {
+    padding: 17px;
+  }
+  .lead {
+    margin: 22px 0 15px;
+  }
+  .runBox {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  #runMatrix {
+    padding: 12px 16px;
+  }
+  #bench {
+    min-width: 0;
+    gap: 10px;
+  }
+  #home strong {
+    font-size: 18px;
+  }
+  #byteMetrics > div + div {
+    padding-left: 9px;
+  }
+  #byteMetrics small {
+    font-size: 11px;
+  }
+  #byteMetrics b {
+    font-size: 22px;
+  }
+  #inputNotice {
+    font-size: 11px;
+  }
+  .langset button,
+  .steps button {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .spectrum {
+    grid-template-columns: 26% 1fr;
+    gap: 10px;
+  }
+  .parser b {
+    font-size: 11px;
+    padding: 5px;
+  }
+  #diagnosis {
+    font-size: 14px;
+  }
+  .benchFoot {
+    margin: 13px 3px;
+    gap: 2px;
+  }
+  #runs td,
+  #runs th {
+    min-width: 140px;
+  }
+  #runs td:first-child,
+  #runs th:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--surface);
+    min-width: 127px;
+  }
+  .filterRow {
+    gap: 6px;
+  }
+  #query {
+    width: 145px;
+  }
+}
+@media (max-width: 400px) {
+  .brand {
+    font-size: 21px;
+  }
+  .spectrum {
+    grid-template-columns: 1fr;
+  }
+  .spectrum svg {
+    display: none;
+  }
+  .scoreboard button:before {
+    display: none;
+  }
+  .scoreboard button {
+    overflow-wrap: anywhere;
+  }
+  #byteMetrics {
+    flex-wrap: nowrap;
+  }
+  .steps button {
+    font-size: 11px;
+  }
+}

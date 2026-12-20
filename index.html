@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; form-action 'none'; base-uri 'none'"
     />
-    <title>Prism 4 · Zcash payment tools</title>
+    <title>Prism Lab 5.0 · ZIP 321 compatibility</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -17,10 +17,10 @@
           ><svg viewBox="0 0 42 36" width="39" height="35" aria-hidden="true">
             <path d="M0 35 20 1h3l3 6L10 35ZM14 35 28 11l5 9-9 15Z" />
             <path fill="#98cc21" d="m28 35 7-12 7 12Z" /></svg
-          >Prism</strong
+          >Prism Lab</strong
         >
         <div class="switcher">
-          <button id="homeTab">Home</button><button id="labTab">Lab</button
+          <button id="homeTab">Workbench</button><button id="labTab">Fixtures</button
           ><button id="qrTab">QR inspector</button><button id="walletTab">Wallets</button
           ><button id="docsTab">Developers</button>
         </div>
@@ -37,42 +37,143 @@
     </header>
     <main>
       <div id="home">
-        <div class="landing">
-          <div class="intro">
-            <div class="eyebrow">ZCASH / TESTNET + ZIP 321</div>
-            <h1>Same total.<br /><em>Different recipients.</em></h1>
-            <p>
-              Check where a Zcash QR sends each payment. Compare it with your invoice before publishing.
-            </p>
-            <div class="cta">
-              <button id="trySplit">Inspect this split →</button><button id="tryCamera">Scan QR</button>
-            </div>
+        <div class="lead">
+          <div>
+            <div class="overline">ZCASH &nbsp; / &nbsp; ZIP 321 &nbsp; / &nbsp; V5.0</div>
+            <h1>Parser compatibility</h1>
+            <p>Compare one payment request across four parsers before release.</p>
           </div>
-          <div id="story">
+          <div class="runBox">
+            <button id="runMatrix">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M3 1 15 8 3 15Z" /></svg
+              ><span id="runLabel">Run 256 cases</span></button
+            ><small id="runState" role="status"></small>
+          </div>
+        </div>
+        <div class="scoreboard" id="scoreboard"></div>
+        <div id="bench">
+          <section class="sampleBox">
             <div class="row">
-              <strong>Payment flow</strong><span class="liveTag">Interactive example</span>
+              <strong id="inputTitle">Unicode lab</strong><code id="caseToken"></code>
             </div>
-            <div id="homeFlow"></div>
-            <div class="seg">
-              <button data-sample="match">Match</button
-              ><button data-sample="split" aria-pressed="true">Split</button
-              ><button data-sample="extra">Extra payment</button>
+            <div id="unicodeTools">
+              <div class="langset" id="alphabets"></div>
+              <div class="row">
+                <label for="memoTest" id="inputPrompt">Test memo</label
+                ><button id="editMemo">Edit locally</button>
+              </div>
+              <textarea
+                id="memoTest"
+                rows="2"
+                maxlength="1024"
+                autocomplete="off"
+                spellcheck="false"
+                readonly
+              ></textarea>
+              <div class="row" id="byteMetrics"></div>
+              <div class="row">
+                <div class="steps" id="byteSteps"></div>
+                <button id="applyMemo" hidden>Compare</button
+                ><button id="undoMemo" hidden>Reset</button>
+              </div>
+            </div>
+            <div id="otherInput" hidden></div>
+            <div id="inputNotice" role="status"></div>
+          </section>
+          <section id="readout">
+            <div class="row"><strong>Parser results</strong><span id="resultLabel"></span></div>
+            <div class="spectrum">
+              <svg viewBox="0 0 192 180" aria-hidden="true">
+                <path d="M1 91H70" stroke="#effbe3" stroke-width="2" />
+                <path d="M94 21 29 150H159Z" fill="#dfeaff08" stroke="#cedae4" stroke-width="1.2" />
+                <path
+                  d="M69 91 119 71 192 22 M69 91 125 83 192 67 M69 91 131 97 192 113 M69 91 139 111 192 158"
+                  fill="none"
+                  stroke="#ffffff24"
+                  stroke-width="9"
+                />
+                <g id="rays"></g>
+              </svg>
+              <div id="parserList"></div>
+            </div>
+            <div id="diagnosis" role="status"></div>
+          </section>
+        </div>
+        <div class="benchFoot">
+          <span>Two Zingo beta parsers use simulated address checks. No device or funds involved.</span
+          ><button id="bug">View report ↗</button>
+        </div>
+        <section class="resultsBox" id="resultsBox">
+          <div class="row">
+            <strong>Generated cases</strong>
+            <div class="filterRow">
+              <select id="group" aria-label="Case group">
+                <option value="">All groups</option>
+                <option value="unicode">Unicode</option>
+                <option value="amount">Amount</option>
+                <option value="text">Labels &amp; messages</option>
+                <option value="batch">Multi-payment</option>
+              </select>
+              <input
+                id="query"
+                type="search"
+                placeholder="Search ID or sample"
+                aria-label="Search cases"
+                autocomplete="off"
+              /><button id="getResults">Export JSON ↓</button>
             </div>
           </div>
-        </div>
-        <div class="homeTools">
-          <button data-page="lab">
-            <i>01</i><strong>Compatibility lab ↗</strong><span>Run 12 cases through two parsers.</span>
-          </button>
-          <button data-page="inspector" id="piiDemo">
-            <i>02</i><strong>Privacy scanner ↗</strong
-            ><span>Spot personal details in memos and labels.</span>
-          </button>
-          <button data-page="wallet">
-            <i>03</i><strong>Wallet database ↗</strong
-            ><span>Compare evidence by wallet and version.</span>
-          </button>
-        </div>
+          <div class="tableWrap"><table id="runs"></table></div>
+          <div class="row">
+            <div class="filterRow">
+              <span id="range"></span><button id="prevCases" aria-label="Previous page">←</button
+              ><button id="nextCases" aria-label="Next page">→</button>
+            </div>
+            <button id="clearFilters">Reset filters</button>
+          </div>
+        </section>
+        <details id="moreTools">
+          <summary>QR tools &amp; privacy examples</summary>
+          <div class="landing">
+            <div class="intro">
+              <div class="eyebrow">ZCASH / TESTNET + ZIP 321</div>
+              <h1>Trace each<br /><em>payment.</em></h1>
+              <p>
+                Check where a Zcash QR sends each payment. Compare it with your invoice before
+                publishing.
+              </p>
+              <div class="cta">
+                <button id="trySplit">Inspect this split →</button
+                ><button id="tryCamera">Scan QR</button>
+              </div>
+            </div>
+            <div id="story">
+              <div class="row">
+                <strong>Payment flow</strong><span class="liveTag">Interactive example</span>
+              </div>
+              <div id="homeFlow"></div>
+              <div class="seg">
+                <button data-sample="match">Match</button
+                ><button data-sample="split" aria-pressed="true">Split</button
+                ><button data-sample="extra">Extra payment</button>
+              </div>
+            </div>
+          </div>
+          <div class="homeTools">
+            <button data-page="lab">
+              <i>01</i><strong>12 fixtures ↗</strong><span>Run 12 cases through two parsers.</span>
+            </button>
+            <button data-page="inspector" id="piiDemo">
+              <i>02</i><strong>Privacy scanner ↗</strong
+              ><span>Spot personal details in memos and labels.</span>
+            </button>
+            <button data-page="wallet">
+              <i>03</i><strong>Wallet database ↗</strong
+              ><span>Compare evidence by wallet and version.</span>
+            </button>
+          </div>
+        </details>
       </div>
       <div id="lab" hidden>
         <div class="hero">
@@ -335,7 +436,7 @@
         <section class="db docs">
           <h2>TypeScript SDK</h2>
           <p>Install the local package in your project.</p>
-          <code>npm install --offline ./prism-zcash-4.0.0.tgz</code>
+          <code>npm install --offline ./prism-zcash-5.0.0.tgz</code>
           <pre class="snippet" id="snippet"></pre>
           <div class="cta">
             <button id="copyCode" class="solid">Copy example</button
@@ -377,7 +478,7 @@ node check.js --png examples/extra.png &lt; examples/expected.txt</pre
           <path d="m8 12 3 3 5-6" /></svg
         ><span
           ><b>Runs locally.</b> Anyone with the link or QR can read the memo. Use test data only.</span
-        ><span class="version">PRISM / 04</span>
+        ><span class="version">PRISM LAB / 05</span>
       </footer>
     </main>
     <dialog id="codeDialog">
@@ -394,10 +495,22 @@ node check.js --png examples/extra.png &lt; examples/expected.txt</pre
         Choose an image
       </button>
     </dialog>
+    <dialog id="reportDialog">
+      <div class="row">
+        <strong>Compatibility report</strong><button id="closeReport">Close ×</button>
+      </div>
+      <pre id="reportBody"></pre>
+      <button class="solid" id="saveBug">Download Markdown ↓</button>
+    </dialog>
     <dialog id="help">
       <div class="row"><strong>Quick guide</strong><button id="close">Close ×</button></div>
       <p>
-        In the lab, click a test, or paste your own URI. Rust parses ZIP 321 requests. Prism adds rules
+        Workbench compares public testnet fixtures with two versions of the Zingo parser. Select a count
+        to filter the table. Select a row to inspect it. The eight version changes are a subset of
+        differences. Custom memo text never enters reports.
+      </p>
+      <p>
+        In Fixtures, click a test, or paste your own URI. Rust parses ZIP 321 requests. Prism adds rules
         for fixed-price testnet checkouts. Only built-in cases appear in the suite export.
       </p>
       <ol>
@@ -434,6 +547,9 @@ node check.js --png examples/extra.png &lt; examples/expected.txt</pre
     <script src="extras.js"></script>
     <script src="ui.js"></script>
     <script src="lab.js"></script>
+    <script src="vendor/zingo.js"></script>
+    <script src="matrix.js"></script>
+    <script src="bench.js"></script>
     <script src="site.js"></script>
   </body>
 </html>
