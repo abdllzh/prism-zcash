@@ -37,6 +37,30 @@ CI compares a SHA-256 digest over case IDs, public input hashes, sizes and outco
 
 Use `node bundle.cjs` without the check flag to regenerate vendor/zingo.js and its notices. Sources come from Zingo Mobile under MIT. Browser dependencies include js-base64, url-parse, querystringify and requires-port. All relevant notices ship in vendor/ZINGO-NOTICES.txt.
 
+### Reporting a regression
+
+Record the exact checked-out revision (`git rev-parse HEAD`) and Node version (`node --version`). Reproduce the case before changing the baseline:
+
+1. Run `node matrix.cjs --check` from the repository root. If it fails, save the output from `node matrix.cjs --json` and identify the changed case IDs.
+2. Run `node matrix.cjs --case <case-id>` for each affected public fixture. Compare the decoded fields and parser outcomes, not just the aggregate match count.
+3. Run `node release-check.cjs 362 --markdown` and `node release-check.cjs 362 --require-all --markdown` separately. Exit status 1 means the selected policy blocked the candidate; status 2 means the check could not run. Do not interpret either as a successful release.
+4. Classify the difference as a changed or missing payment, an explicit refusal, or an unexpected outcome. Compare it with the pinned parser source before deciding whether to update the baseline.
+
+Copy this checklist into a GitHub issue or pull request when reporting a new discrepancy:
+
+| Field | What to record |
+| --- | --- |
+| Revision and runtime | Full commit SHA and Node version |
+| Public case ID | For example, `sap-pair-1` |
+| Expected outcome | Decoded payment count and relevant fields, or expected refusal |
+| Actual outcome | Parser build, result and relevant changed fields |
+| Release effect | Integrity and strict decisions, including exit statuses |
+| Reproduction | Exact command and output for the public fixture |
+
+Use the bundled public testnet fixtures. Do not attach private invoices, real recipient addresses, wallet secrets, or personal memo text. A reproducible parser difference is not evidence of a signed transaction or a device-wallet failure.
+
+This reporting guide was added with AI assistance at the project owner's request.
+
 ## Six-case wallet evidence
 
 These are separate sources of evidence. There were **zero device wallet runs** and no transactions. The Wallets screen uses a checked-in snapshot. Opening a column link is optional and leaves the local app.
